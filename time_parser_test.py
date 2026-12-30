@@ -11,6 +11,18 @@ class TimeParserTest(unittest.TestCase):
   def setUp(self):
     pass
 
+  def testTimeWithoutColon(self):
+    rule = 'every fri date: 1/1/2014-10/1/2014 time 4:00 AM-7:00 PM'
+    friday = datetime.datetime(2014, 1, 10)
+    self.assertFalse(time_parser.IsAvailable(friday.replace(hour=3), rule))
+    self.assertTrue(time_parser.IsAvailable(friday.replace(hour=4), rule))
+    self.assertTrue(time_parser.IsAvailable(friday.replace(hour=19), rule))
+    self.assertFalse(time_parser.IsAvailable(friday.replace(hour=20), rule))
+
+  def testTimeKeywordRequiresWordBoundary(self):
+    noon = datetime.datetime(2014, 1, 10, 12)
+    self.assertTrue(time_parser.IsAvailable(noon, 'runtime 4:00 AM-7:00 AM'))
+
   def testIsAvailable(self):
     friday_3pm = datetime.datetime(2014, 1, 10, 15, 0)
     self.assertTrue(

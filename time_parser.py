@@ -29,9 +29,10 @@ _DATE_REGEX = re.compile(
 
 # Regex for parsing time from a string. It accepts following format:
 # "time: hh:mm AM|PM(start time)-hh:mm AM|PM(optional end time)"
+# The colon after "time" is optional.
 # e.g. "time: 8:00 AM-4:30 PM" or "time: 11:11 AM" etc.
 _TIME_REGEX = re.compile(
-    r'time: (\d{1,2}:\d{1,2} [A|P]M)-?(\d{1,2}:\d{1,2} [A|P]M)?')
+    r'\btime:? (\d{1,2}:\d{1,2} [A|P]M)-?(\d{1,2}:\d{1,2} [A|P]M)?')
 
 # Weekend days Sat and Sun.
 _WEEKEND_DAYS = frozenset([5, 6])
